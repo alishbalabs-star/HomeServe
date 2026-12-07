@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HomeServe</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <button class="back hidden" id="back" aria-label="Go back">←</button>
+  <strong class="logo">HomeServe</strong>
+  <span class="who hidden" id="who"></span>
+  <button class="linkbtn hidden" id="logout">Log out</button>
+</header>
+
+<main>
+  <!-- LOGIN -->
+  <section class="screen" id="login">
+    <h1>Welcome to HomeServe</h1>
+    <p class="sub">Log in or create an account to book trusted home services.</p>
+    <div class="chips" id="authTabs">
+      <button class="chip on" data-mode="in">Log in</button>
+      <button class="chip" data-mode="up">Create account</button>
+    </div>
+    <form id="authForm">
+      <div id="signupOnly" class="hidden">
+        <p class="label">I want to</p>
+        <div class="chips" id="roles">
+          <button type="button" class="chip on" data-role="customer">Book services</button>
+          <button type="button" class="chip" data-role="provider">Offer my services</button>
+        </div>
+        <label>Full name <input id="name" autocomplete="name"></label>
+        <label id="skillBox" class="hidden">Your skill
+          <select id="skill"><option>Plumbing</option><option>Electrical</option><option>Cleaning</option></select></label>
+      </div>
+      <label>Phone number <input id="phone" required inputmode="tel" autocomplete="username" placeholder="0300 1234567"></label>
+      <label>Password <input id="pass" type="password" required minlength="8" autocomplete="current-password" placeholder="8+ characters, letters and a number"></label>
+      <p class="error hidden" id="authError" role="alert"></p>
+      <button class="btn" id="authBtn">Log in</button>
+    </form>
+    <div class="demo">
+      <p class="label">Just looking? Try a demo account</p>
+      <div class="chips">
+        <button class="chip" data-demo="03001234567|demo1234">Customer</button>
+        <button class="chip" data-demo="03007654321|demo1234">Provider</button>
+        <button class="chip" data-demo="admin|admin1234">Admin</button>
+      </div>
+      <p class="hint">Demo only: accounts are saved in this browser (passwords are hashed). A live site needs a server.</p>
+    </div>
+  </section>
+
+  <!-- CUSTOMER -->
+  <section class="screen hidden" id="home">
+    <h1>What do you need help with?</h1>
+    <p class="sub">Tell us the job. Pros near you send their price.</p>
+    <div class="tiles">
+      <button class="tile" data-cat="Plumbing"><span>🔧</span>Plumbing<small>Leaks, taps, drains</small></button>
+      <button class="tile" data-cat="Electrical"><span>💡</span>Electrical<small>Wiring, sockets, fans</small></button>
+      <button class="tile" data-cat="Cleaning"><span>🧹</span>Cleaning<small>Home and deep cleaning</small></button>
+    </div>
+    <button class="btn light" id="mineBtn">My bookings</button>
+  </section>
+
+  <section class="screen hidden" id="mine">
+    <h1>My bookings</h1>
+    <div id="mineList"></div>
+  </section>
+
+  <section class="screen hidden" id="details">
+    <p class="step">Step 1 of 4</p>
+    <h1 id="detailsTitle">Tell us what’s wrong</h1>
+    <form id="requestForm">
+      <label>What’s the problem?
+        <textarea id="description" required placeholder="e.g. Kitchen pipe is leaking"></textarea></label>
+      <label>Your address
+        <input id="address" required placeholder="House number, street, area"></label>
+      <label>Photo <span class="opt">(optional)</span>
+        <input type="file" id="photo" accept="image/*"></label>
+      <img id="preview" class="hidden" alt="Preview of your photo">
+      <label>How much would you like to pay?
+        <div class="money"><span>Rs</span><input id="price" type="number" min="500" step="100" inputmode="numeric" required></div>
+        <small id="estimate" class="hint"></small></label>
+      <button class="btn" type="submit">Find providers</button>
+    </form>
+  </section>
+
+  <section class="screen hidden" id="offers">
+    <p class="step">Step 2 of 4</p>
+    <h1>Choose a provider</h1>
+    <p class="sub" id="offerStatus">Looking for providers near you…</p>
+    <div id="quotes"></div>
+  </section>
+
+  <section class="screen hidden" id="book">
+    <p class="step">Step 3 of 4</p>
+    <h1>Pick a time</h1>
+    <div class="summary" id="chosen"></div>
+    <p class="label">Day</p><div class="chips" id="days"></div>
+    <p class="label">Time</p>
+    <div class="chips" id="slots">
+      <button class="chip on" data-slot="9:00 – 11:00">9:00 – 11:00</button>
+      <button class="chip" data-slot="12:00 – 2:00">12:00 – 2:00</button>
+      <button class="chip" data-slot="3:00 – 5:00">3:00 – 5:00</button>
+    </div>
+    <p class="hint">You pay now, but we hold the money until you say the job is done.</p>
+    <button class="btn" id="payButton">Confirm and pay (test)</button>
+  </section>
+
+  <section class="screen hidden" id="track">
+    <p class="step">Step 4 of 4</p>
+    <h1 id="status">Booked</h1>
+    <p class="sub" id="jobInfo"></p>
+    <div class="bar"><i id="bar"></i></div>
+    <svg id="map" viewBox="0 0 400 190" role="img" aria-label="Provider moving toward your home">
+      <rect width="400" height="190" fill="#E9EEF0"/>
+      <path d="M0 60H400M0 130H400M90 0V190M300 0V190" stroke="#fff" stroke-width="12"/>
+      <path id="route" d="M30 160 L90 160 L90 60 L300 60 L300 35" fill="none" stroke="#0E7C66" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+      <circle cx="300" cy="35" r="11" fill="#1F2937"/><circle id="pro" r="9" cx="30" cy="160" fill="#F2B84B" stroke="#1F2937" stroke-width="3"/>
+    </svg>
+    <p>Payment: <strong id="payStatus"></strong></p>
+    <button class="btn light" id="trackButton">Move provider along (demo)</button>
+    <details><summary>Message your provider</summary>
+      <div class="chat" id="chat" aria-live="polite"></div>
+      <form id="chatForm" class="send"><input id="message" placeholder="Type a message" aria-label="Message"><button class="btn">Send</button></form>
+    </details>
+    <button class="btn light hidden" id="stageButton"></button>
+    <button class="btn" id="completeButton">Confirm job is done</button>
+    <p class="hint" id="doneHint"></p>
+  </section>
+
+  <section class="screen hidden" id="review">
+    <h1>How was the work?</h1>
+    <form id="reviewForm">
+      <div class="stars" id="stars" role="radiogroup" aria-label="Rating"></div>
+      <label>Comment <span class="opt">(optional)</span><textarea id="comment"></textarea></label>
+      <button class="btn">Submit review</button>
+    </form>
+    <div id="thanks" class="hidden"><p class="sub" id="thanksText"></p><button class="btn" id="again">Book another job</button></div>
+  </section>
+
+  <!-- PROVIDER -->
+  <section class="screen hidden" id="provider">
+    <h1>Jobs near you</h1>
+    <p class="sub">Send your price. The customer picks the best offer.</p>
+    <div id="requests"></div>
+    <h2>My jobs</h2>
+    <div id="myjobs"></div>
+  </section>
+
+  <!-- ADMIN -->
+  <section class="screen hidden" id="admin">
+    <h1>Admin</h1>
+    <div class="stats">
+      <div><b id="jobs">0</b>Jobs done</div><div><b id="earned">Rs 0</b>Commission (12%)</div>
+    </div>
+    <h2>Providers waiting for approval</h2>
+    <div id="pending"></div>
+  </section>
+</main>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
