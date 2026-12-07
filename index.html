@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HomeServe</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>HomeServe</h1>
+    <p>Trusted home services, booked in one place</p>
+    <small>Front-end demo: sample data, no real payments</small>
+  </header>
+
+  <nav>
+    <button class="tab active" data-view="customer">Customer</button>
+    <button class="tab" data-view="provider">Provider</button>
+    <button class="tab" data-view="admin">Admin</button>
+  </nav>
+
+  <main>
+    <!-- CUSTOMER -->
+    <section id="customer" class="view">
+      <div class="card">
+        <h2>1. Describe your problem</h2>
+        <form id="requestForm">
+          <label>Category
+            <select id="category">
+              <option>Plumbing</option>
+              <option>Electrical</option>
+              <option>Cleaning</option>
+            </select>
+          </label>
+          <label>Description
+            <textarea id="description" required placeholder="e.g. Kitchen pipe is leaking"></textarea>
+          </label>
+          <label>Address <input id="address" required></label>
+          <label>Photo <input type="file" id="photo" accept="image/*"></label>
+          <img id="preview" class="hidden" alt="Preview of your photo">
+          <button type="submit">Get quotes</button>
+        </form>
+      </div>
+
+      <div id="quotesCard" class="card hidden">
+        <h2>2. Choose a quote</h2>
+        <p id="estimate" class="note"></p>
+        <div id="quotes"></div>
+      </div>
+
+      <div id="bookingCard" class="card hidden">
+        <h2>3. Book a time slot</h2>
+        <p id="chosen"></p>
+        <label>Date <input type="date" id="date"></label>
+        <label>Time
+          <select id="slot">
+            <option>9:00 - 11:00</option>
+            <option>12:00 - 2:00</option>
+            <option>3:00 - 5:00</option>
+          </select>
+        </label>
+        <button id="payButton">Confirm and pay (test)</button>
+      </div>
+
+      <div id="jobCard" class="card hidden">
+        <h2>4. Your job</h2>
+        <p id="jobInfo"></p>
+        <p>Payment status: <strong id="payStatus"></strong></p>
+
+        <h3>Provider location (simulated)</h3>
+        <progress id="distance" max="100" value="0"></progress>
+        <p id="location">Not started</p>
+        <button id="trackButton">Start job day</button>
+
+        <h3>Chat</h3>
+        <div id="chat"></div>
+        <form id="chatForm">
+          <input id="message" placeholder="Type a message" aria-label="Message">
+          <button type="submit">Send</button>
+        </form>
+
+        <button id="completeButton">Mark job complete</button>
+      </div>
+
+      <div id="reviewCard" class="card hidden">
+        <h2>5. Rate the work</h2>
+        <form id="reviewForm">
+          <label>Stars
+            <select id="stars">
+              <option>5</option><option>4</option><option>3</option>
+              <option>2</option><option>1</option>
+            </select>
+          </label>
+          <label>Comment <textarea id="comment"></textarea></label>
+          <button type="submit">Submit review</button>
+        </form>
+        <p id="thanks"></p>
+      </div>
+    </section>
+
+    <!-- PROVIDER -->
+    <section id="provider" class="view hidden">
+      <div class="card">
+        <h2>Join as a provider</h2>
+        <form id="providerForm">
+          <label>Name <input id="providerName" required></label>
+          <label>Skill
+            <select id="skill">
+              <option>Plumbing</option>
+              <option>Electrical</option>
+              <option>Cleaning</option>
+            </select>
+          </label>
+          <label>Service area <input id="area" required></label>
+          <p class="note">CNIC and selfie checks need the back end, so they are not collected in this demo.</p>
+          <button type="submit">Apply</button>
+        </form>
+        <p id="applied"></p>
+      </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="admin" class="view hidden">
+      <div class="card">
+        <h2>Pending providers</h2>
+        <div id="pending"></div>
+      </div>
+      <div class="card">
+        <h2>Platform statistics</h2>
+        <p>Completed jobs: <strong id="jobs">0</strong></p>
+        <p>Commission earned (12%): <strong id="earned">Rs 0</strong></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
